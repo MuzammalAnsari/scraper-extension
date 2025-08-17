@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Ecom Scraper Pro – Options</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; img-src 'self' data:;">
+    <link rel="stylesheet" href="popup.css" />
+    <style> body .container { width: 720px; } </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <img src="icons/icon48.png" alt="logo" />
+        <div>
+          <h1>Advanced Options</h1>
+          <p>Anti-blocking & Diagnostics</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Anti-Blocking</h2>
+        <ul>
+          <li>Use throttle (ms) with slight random jitter (built-in).</li>
+          <li>Prefer selector-based scraping vs. heavy DOM traversals.</li>
+          <li>Limit max pages/items to avoid suspicious behavior.</li>
+          <li>Run in small batches and vary timing.</li>
+          <li>Avoid sites with explicit anti-bot policies/captchas.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Diagnostics</h2>
+        <p>Open DevTools on target pages and try your CSS selectors in the Console: <code>$$('YOUR_SELECTOR')</code></p>
+        <p>Check logs in the popup while scraping for progress and any errors.</p>
+      </section>
+
+      <section class="actions">
+        <button id="back">Back to Popup</button>
+      </section>
+    </div>
+    <script>
+      document.getElementById('back').addEventListener('click', () => window.location.href = 'popup.html');
+    </script>
+  </body>
+</html>

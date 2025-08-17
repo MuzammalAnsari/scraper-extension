@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Ecom Scraper Pro \u2013 Product Listing Extractor",
+  "version": "1.0.0",
+  "description": "Scrape product listings (name, price, description) from e-commerce sites with custom selectors. Export to Excel (.xls) or CSV.",
+  "action": {
+    "default_title": "Ecom Scraper Pro",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}

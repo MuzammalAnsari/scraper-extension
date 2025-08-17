@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Ecom Scraper Pro</title>
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; img-src 'self' data:;">
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <img src="icons/icon48.png" alt="logo" />
+        <div>
+          <h1>Ecom Scraper Pro</h1>
+          <p>Product Listing Extractor</p>
+        </div>
+      </header>
+      <section class="card">
+        <h2>Presets</h2>
+        <div class="grid">
+          <label>Site Preset
+            <select id="presetSelect">
+              <option value="">-- Select a preset --</option>
+              <option value="daraz">Daraz (daraz.pk)</option>
+            </select>
+          </label>
+          <label>Actions
+            <button id="loadPreset">Load Preset</button>
+          </label>
+        </div>
+        <small>You can adjust fields after loading. Presets are starting points; pages may vary.</small>
+      </section>
+
+
+      <section class="card">
+        <h2>Selectors</h2>
+        <div class="grid">
+          <label>Product Card Selector <input id="productCardSelector" placeholder=".product-card" /></label>
+          <label>Product Name Selector <input id="nameSelector" placeholder=".title" /></label>
+          <label>Price Selector <input id="priceSelector" placeholder=".price" /></label>
+          <label>Description Selector <input id="descSelector" placeholder=".description" /></label>
+          <label>URL Selector (opt) <input id="urlSelector" placeholder=".title a" /></label>
+          <label>URL Attr <input id="urlAttr" value="href" /></label>
+          <label>Image Selector (opt) <input id="imageSelector" placeholder="img" /></label>
+          <label>Image Attr <input id="imageAttr" value="src" /></label>
+        </div>
+        <div id="customFields">
+          <h3>Additional Fields</h3>
+          <div class="fields"></div>
+          <button id="addField" class="secondary">+ Add Field</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Scrape Settings</h2>
+        <div class="grid">
+          <label>Mode
+            <select id="mode">
+              <option value="nextButton">Pagination: Next Button</option>
+              <option value="infiniteScroll">Infinite Scroll</option>
+              <option value="singlePage">Single Page</option>
+            </select>
+          </label>
+          <label>Next Button Selector <input id="nextButtonSelector" placeholder=".pagination-next" /></label>
+          <label>Infinite Scroll Steps <input id="infiniteScrollSteps" type="number" value="25" /></label>
+          <label>Max Pages <input id="maxPages" type="number" value="5" /></label>
+          <label>Max Items <input id="maxItems" type="number" value="500" /></label>
+          <label>Throttle (ms) <input id="throttleMs" type="number" value="700" /></label>
+          <label>Retry on Error <input id="errorRetry" type="number" value="2" /></label>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="save">Save Settings</button>
+        <button id="start" class="primary">Start Scrape</button>
+        <button id="openOptions">Options</button>
+      </section>
+
+      <section class="card">
+        <h2>Export</h2>
+        <div class="export">
+          <button id="exportXLS" class="primary">Export Excel (.xls)</button>
+          <button id="exportCSV">Export CSV</button>
+          <span id="exportStatus"></span>
+        </div>
+      </section>
+
+      <section class="card logs">
+        <h2>Logs</h2>
+        <div class="log-actions">
+          <button id="refreshLogs">Refresh</button>
+          <button id="clearLogs" class="danger">Clear</button>
+        </div>
+        <pre id="logView"></pre>
+      </section>
+
+      <footer>
+        <small>Tip: Test selectors in DevTools. This tool does not bypass paywalls or captchas.</small>
+      </footer>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
